@@ -17,12 +17,22 @@
  * 10. Click "Deploy" and copy the Web App URL.
  * 11. Paste the URL into your .env.local file as NEXT_PUBLIC_GOOGLE_SCRIPT_URL.
  * 12. Restart your dev server (npm run dev).
+ *
+ * IMPORTANT: After updating this script, you must create a NEW deployment
+ * (Deploy → New deployment), not just save. Then update .env.local with the new URL.
  */
 
 function doPost(e) {
   try {
     var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
-    var data = JSON.parse(e.postData.contents);
+
+    // Handle both JSON and form-urlencoded data
+    var data;
+    if (e.postData.type === "application/x-www-form-urlencoded") {
+      data = e.parameter; // Google parses form data into e.parameter
+    } else {
+      data = JSON.parse(e.postData.contents);
+    }
 
     sheet.appendRow([
       data.timestamp || new Date().toISOString(),

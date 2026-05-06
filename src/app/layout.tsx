@@ -24,9 +24,9 @@ const josefin = Josefin_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Hiruni & Hasika | Wedding Invitation",
+  title: "Hasika & Hiruni | Wedding Invitation",
   description:
-    "You are warmly invited to celebrate the union of Hiruni & Hasika on June 3, 2026 at Hotel Viverra, Girithale.",
+    "You are warmly invited to celebrate the union of Hasika & Hiruni on June 5, 2026 at  Miracle Resorts & Villas, Bandiwewa.",
 };
 
 export default function RootLayout({

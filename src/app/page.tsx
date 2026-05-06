@@ -43,14 +43,8 @@ const events = [
   {
     time: "8:30 AM",
     icon: <Heart size={20} />,
-    title: "Guest Arrival & Sweet Table",
-    desc: "Join us as we gather to celebrate love. A traditional selection of sweets will be available upon arrival.",
-  },
-  {
-    time: "9:12 AM",
-    icon: <Flower2 size={20} />,
-    title: "Poruwa Ceremony",
-    desc: "The sacred poruwa ceremony will commence — the most auspicious moment of the day.",
+    title: "Guest Arrival",
+    desc: "Join us as we gather to celebrate love.",
   },
   {
     time: "10:00 AM",
@@ -71,7 +65,7 @@ const events = [
     desc: "Join us on the dance floor as celebrations continue.",
   },
   {
-    time: "4:00 PM",
+    time: "3:30 PM",
     icon: <CarFront size={20} />,
     title: "Couple's Departure",
     desc: "The newlyweds will bid farewell to begin their new journey together.",
@@ -103,16 +97,16 @@ export default function Home() {
           Together with their families
         </p>
 
-        <h1 className="hero-name hero-fade hero-fade-delay-2">Hiruni</h1>
+        <h1 className="hero-name hero-fade hero-fade-delay-2">Hasika</h1>
         <div className="hero-amp hero-fade hero-fade-delay-3">&amp;</div>
-        <h1 className="hero-name hero-fade hero-fade-delay-4">Hasika</h1>
+        <h1 className="hero-name hero-fade hero-fade-delay-4">Hiruni</h1>
 
         <p className="hero-tagline hero-fade hero-fade-delay-5">
           Warmly request the honour of your presence
         </p>
 
         <p className="hero-date hero-fade hero-fade-delay-6">
-          Wednesday, the 3rd of June
+          Friday, the 5th of June
           <span className="hero-year">2 0 2 6</span>
         </p>
 
@@ -137,8 +131,8 @@ export default function Home() {
                 <CalendarHeart size={22} />
               </div>
               <h3>Date</h3>
-              <p className="detail-text">Wednesday</p>
-              <p className="detail-highlight">June 3</p>
+              <p className="detail-text">Friday</p>
+              <p className="detail-highlight">June 5</p>
               <p className="detail-sub uppercase">2026</p>
             </div>
 
@@ -149,13 +143,12 @@ export default function Home() {
               <h3>Time</h3>
               <p className="detail-highlight">9 AM – 4 PM</p>
               <p className="detail-text" style={{ marginTop: "0.5rem" }}>
-                Poruwa Ceremony at
+                Come with a joyful heart and join us as we celebrate love.
               </p>
-              <p className="detail-sub uppercase">9:12 AM</p>
             </div>
 
             <a
-              href="https://maps.app.goo.gl/qvZK2AmdUuFkk8V17"
+              href="https://maps.app.goo.gl/Qgm5nhJirRjQWfsP9"
               target="_blank"
               rel="noopener noreferrer"
               className="detail-card detail-card-link reveal reveal-delay-3"
@@ -164,8 +157,8 @@ export default function Home() {
                 <MapPin size={22} />
               </div>
               <h3>Venue</h3>
-              <p className="detail-highlight">Hotel Viverra</p>
-              <p className="detail-text">Girithale</p>
+              <p className="detail-highlight">Miracle Resorts & Villas</p>
+              <p className="detail-text">Bendiwewa</p>
               <p className="detail-map-link">View on Map →</p>
             </a>
           </div>
@@ -209,10 +202,10 @@ export default function Home() {
         <div className="container">
           <div className="footer-hearts reveal">♡ ♡ ♡</div>
           <h2 className="footer-names reveal reveal-delay-1">
-            Hiruni &amp; Hasika
+            Hasika &amp; Hiruni
           </h2>
           <p className="footer-info reveal reveal-delay-2">
-            June 3, 2026 · Girithale
+            June 5, 2026 · Bandiwewa
           </p>
           <p className="footer-love reveal reveal-delay-3">
             Made with <span className="heart">♥</span>
@@ -242,17 +235,18 @@ function RsvpSection() {
         throw new Error("Google Script URL not configured");
       }
 
-      const res = await fetch(scriptUrl, {
+      const formData = new URLSearchParams();
+      formData.append("name", name);
+      formData.append("phone", phone);
+      formData.append("attending", attending);
+      formData.append("message", message);
+      formData.append("timestamp", new Date().toISOString());
+
+      await fetch(scriptUrl, {
         method: "POST",
         mode: "no-cors",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          phone,
-          attending,
-          message,
-          timestamp: new Date().toISOString(),
-        }),
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: formData.toString(),
       });
 
       // no-cors returns opaque response, so we assume success
